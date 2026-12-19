@@ -23,5 +23,3 @@ def get_method(method):
         return key_method
     else:
         return "Metodo no encontrado"
-
-print(get_method("imprimir"))
