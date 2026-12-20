@@ -1,25 +1,37 @@
 from .data import catalog
 
 
-def get_method(method):
-    def existe_alias(palabra):
-        for valor in catalog.values():
-            if palabra in valor[1]:
-                return True
+def describe(name, alias=None):
+    """Devuelve el nombre, la descripción y el ejemplo de un método."""
+    info = catalog[name]
 
-        return False
+    if alias:
+        return (
+            f"{alias}: usar {name}\n"
+            f"{info['description']}\n"
+            f"Ejemplo: {info['example']}"
+        )
+
+    return f"{name}: {info['description']}\nEjemplo: {info['example']}"
+
+
+def get_method(method):
+    """Busca un método por nombre o alias."""
+    method = method.lower().strip()
+
     if method in catalog:
-        description = catalog[method][0]
-        return  description
-    elif existe_alias(method):
-        key_coincide = []
-        for key_methodo, tuple_submet in catalog.items():
-            for submet in tuple_submet:
-                for met in submet:
-                    if met == method:
-                        key_coincide.append(key_methodo)
-                        break
-        key_method = " ".join(key_coincide)
-        return key_method
-    else:
-        return "Metodo no encontrado"
+        return describe(method)
+
+    encontrados = []
+    for name, info in catalog.items():
+        if method in info["aliases"]:
+            encontrados.append(name)
+
+    if len(encontrados) == 1:
+        return describe(encontrados[0], alias=method)
+
+    if encontrados:
+        detalles = "\n\n".join(describe(name) for name in encontrados)
+        return f"{method}: usar " + " o ".join(encontrados) + "\n\n" + detalles
+
+    return "Método no encontrado"

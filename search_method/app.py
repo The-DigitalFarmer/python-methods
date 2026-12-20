@@ -14,15 +14,25 @@ class TodoApp(App):
     SUB_TITLE = "Search for a method or alias"
 
     CSS = """
-    Input { border: round teal; }
-    ListItem { padding: 0 2; }
+    Input { 
+        border: round teal;
+    }
+    ListItem {
+        height: auto;
+        padding: 1 2;
+        margin-bottom: 1;
+    }
+    ListView {
+        height: 1fr;
+        padding: 1;
+    }
     """
-    BINDINGS = (("ctrl+t", "done", "Done"),)
+    BINDINGS = (("escape", "quit", "Quit"), ("ctrl+t", "done", "Done"),)
 
     def compose(self):
         yield Header()
-        yield Input(placeholder="what method are you going to look for?")
         yield ListView()
+        yield Input(placeholder="what method are you going to look for?")
         yield Footer()
 
     def on_input_submitted(self, event):

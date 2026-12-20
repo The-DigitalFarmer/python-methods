@@ -1,18 +1,33 @@
 from search_method.search import get_method
 
 
-def test_get_method():
-    # Test case 1: Method exists in catalog
-    method = "print"
-    expected_output = "Imprimir en la terminal <print('Hola mundo')>"
-    assert get_method(method) == expected_output
+def test_busca_por_nombre_exacto():
+    resultado = get_method("print")
 
-    # Test case 2: Method exists as an alias in catalog
-    method = "imprimir"
-    expected_output = "print"
-    assert get_method(method) == expected_output
+    assert resultado.startswith("print: Mostrar un mensaje en la terminal.")
+    assert "Ejemplo: print('Hola mundo')" in resultado
 
-    # Test case 3: Method does not exist in catalog
-    method = "nonexistent"
-    expected_output = "Metodo no encontrado"
-    assert get_method(method) == expected_output
+
+def test_busca_por_alias():
+    resultado = get_method("imprimir")
+
+    assert resultado.startswith("imprimir: usar print")
+    assert "Ejemplo: print('Hola mundo')" in resultado
+
+
+def test_ignora_mayusculas_y_espacios():
+    resultado = get_method("  IMPRIMIR  ")
+
+    assert resultado.startswith("imprimir: usar print")
+
+
+def test_varios_metodos_con_el_mismo_alias():
+    resultado = get_method("eliminar")
+
+    assert resultado.startswith("eliminar: usar pop o remove")
+    assert "pop:" in resultado
+    assert "remove:" in resultado
+
+
+def test_metodo_inexistente():
+    assert get_method("nonexistent") == "Método no encontrado"
