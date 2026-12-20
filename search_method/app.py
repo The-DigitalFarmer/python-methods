@@ -1,12 +1,15 @@
+#import pyttsx3
 from textual.app import App
 from textual.widgets import Footer, Header, Input, Label, ListItem, ListView
 
 from .search import get_method
 
+#engine = pyttsx3.init()
 
 def main():
     app = TodoApp()
     app.run()
+
 
 class TodoApp(App):
     TITLE = "Python Methods"
@@ -36,8 +39,13 @@ class TodoApp(App):
         yield Footer()
 
     def on_input_submitted(self, event):
-        self.query_one(ListView).append(ListItem(Label(get_method(event.value))))
+        result = get_method(event.value)
+
+        self.query_one(ListView).append(ListItem(Label(result)))
         event.input.clear()
+
+        #engine.say(result)
+        #engine.runAndWait()
 
     def action_done(self):
         todos = self.query_one(ListView)
