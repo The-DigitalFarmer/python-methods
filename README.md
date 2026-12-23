@@ -26,42 +26,44 @@ But damn it, I'm learning!
 - Git.
 - pipx (recommended).
 
-### Clone the repository
+### Quick install
 
 ```bash
-git clone https://github.com/The-DigitalFarmer/methods-py.git
-cd methods-py
-```
-
-### Install with pipx (recommended)
-
-Using pipx installs the application in an isolated environment and makes the `pymethod` command available directly from your terminal.
-
-```bash
+git clone https://github.com/The-DigitalFarmer/python-methods.git
+cd python-methods
 pipx install .
 ```
 
-If this is your first time using pipx, make sure its executable directory is added to your PATH:
+If `pymethod` isn't found after installing, add pipx's bin directory to your PATH and restart your terminal:
 
 ```bash
 pipx ensurepath
 ```
 
-Restart your terminal, then run:
+Then run it:
 
 ```bash
 pymethod
 ```
 
-### Alternative: Install with pip
-
-You can also install the application using pip:
+### Alternative: pip
 
 ```bash
+git clone https://github.com/The-DigitalFarmer/python-methods.git
+cd python-methods
 python -m pip install .
 ```
 
-If you use this method, activate the environment where you installed it before running `pymethod`.
+Activate the environment where you installed it before running `pymethod`.
+
+### Run from source (no install)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+pymethod
+```
 
 ## Usage
 
@@ -71,17 +73,49 @@ Run the application from your terminal:
 pymethod
 ```
 
-Type the method you want to search for and press Enter.
+Type what you want to look up and press Enter. You can search by:
+
+- Method name: `print`
+- Alias: `imprimir`, `valor absoluto`
+- Description in natural language: `imprimir en la terminal`
+
+For example, `imprimir en la terminal` answers with `usar print` and shows its explanation and example.
+
+Inside the interactive app:
+
+- Press Enter to append a result.
+- `/help` shows the in-app help.
+- `Ctrl+L` clears all results.
+- `Escape` quits.
+
+### Quick lookup from the command line
+
+You can also search without opening the interactive interface:
+
+```bash
+pymethod print
+pymethod imprimir
+pymethod imprimir en la terminal
+```
 
 Enjoy exploring Python methods!
+
+## Development
+
+```bash
+pip install -e .
+pytest
+```
 
 ## Project status
 
 - [x] Basic method search.
 - [x] Interactive terminal interface using Textual.
 - [x] Command-line execution.
-- [ ] Expand the method catalog.
-- [ ] Improve search functionality.
+- [x] Expand the method catalog.
+- [x] Improve search functionality (aliases, descriptions, accents and simple plurals).
+- [x] Quick lookup from the command line.
+- [x] Tests with pytest.
 - [ ] Add more complex learning features.
 - [ ] Explore AI integration as a Python learning guide.
 
